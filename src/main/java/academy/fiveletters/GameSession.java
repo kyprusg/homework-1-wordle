@@ -1,0 +1,38 @@
+package academy.fiveletters;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class GameSession {
+    private final String answer;
+    private final int maxAttempts;
+    private int attemptsUsed;
+    private final List<String> attemptsHistory;
+    private GameStatus status;
+
+    public GameSession(String answer, int maxAttempts) {
+        if (answer == null || answer.length() != 5) {
+            throw new IllegalArgumentException("Ответ должен состоять из 5 букв");
+        }
+        if (maxAttempts <= 0) {
+            throw new IllegalArgumentException("maxAttempts должен быть больше 0");
+        }
+        this.answer = answer;
+        this.maxAttempts = maxAttempts;
+        this.attemptsUsed = 0;
+        this.attemptsHistory = new ArrayList<>();
+        this.status = GameStatus.IN_PROGRESS;
+    }
+    //
+    public static GameSession startGame(Dictionary dictionary, int maxAttempts, long seed) {
+        String word = dictionary.getRandomWord(seed);
+        return new GameSession(word, maxAttempts);
+    }
+
+    public String getAnswer() { return answer; }
+    public int getMaxAttempts() { return maxAttempts; }
+    public int getAttemptsUsed() { return attemptsUsed; }
+    public List<String> getAttemptsHistory() { return List.copyOf(attemptsHistory); }
+    public GameStatus getStatus() { return status; }
+
+}

@@ -2,10 +2,9 @@ package academy.fiveletters.mandatory.mr1;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import academy.fiveletters.Dictionary;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -16,7 +15,7 @@ import java.util.List;
 @DisplayName("MR1. Словарь")
 class DictionaryTest {
 
-    private List<String> createValidWords(){
+    private List<String> createValidWords() {
         List<String> words = new ArrayList<>();
         String[] base = {
             "озеро", "арбуз", "берег", "ветер", "город",
@@ -39,8 +38,10 @@ class DictionaryTest {
     @Test
     @DisplayName("Словарь содержит не меньше 50 слов")
     void dictionaryContainsAtLeastFiftyWords() {
-        Dictionary dictionary = new Dictionary(createValidWords());
-        assertEquals(50, dictionary.getWords().size());
+        Dictionary realDictionary = new Dictionary();
+        assertTrue(realDictionary.getWords().size() >= 50,
+            "В реальном словаре должно быть минимум 50 слов, а найдено: "
+                + realDictionary.getWords().size());
 
         List<String> tooFew = createValidWords().subList(0, 49);
         assertThrows(IllegalArgumentException.class, () -> new Dictionary(tooFew));
@@ -49,6 +50,13 @@ class DictionaryTest {
     @Test
     @DisplayName("Все слова словаря состоят ровно из 5 букв")
     void allWordsAreExactlyFiveLettersLong() {
+        // 1. Проверяем реальный словарь
+        Dictionary realDictionary = new Dictionary();
+        for (String word : realDictionary.getWords()) {
+            assertEquals(5, word.length(),
+                "Слово '" + word + "' должно состоять из 5 букв");
+        }
+
         List<String> words = createValidWords();
         words.set(0, "кот");
         assertThrows(IllegalArgumentException.class, () -> new Dictionary(words));
