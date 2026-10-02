@@ -1,33 +1,63 @@
 package academy.fiveletters.mandatory.mr1;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.fail;
 
+import academy.fiveletters.Dictionary;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /** Обязательные тесты: словарь. */
 @DisplayName("MR1. Словарь")
 class DictionaryTest {
 
+    private List<String> createValidWords(){
+        List<String> words = new ArrayList<>();
+        String[] base = {
+            "озеро", "арбуз", "берег", "ветер", "город",
+            "домик", "зебра", "жалко", "зимой", "игрок",
+            "каюта", "лесок", "моряк", "норка", "обувь",
+            "песок", "рояль", "сахар", "трава", "уголь",
+            "фрукт", "холст", "цветы", "чашка", "шумок",
+            "щепка", "экран", "южный", "якорь", "ягода",
+            "банан", "вишня", "груша", "дупло", "ежиха",
+            "жизнь", "завод", "икона", "кубик", "лампа",
+            "мышка", "нитки", "океан", "пятно", "робот",
+            "сумка", "тайга", "улица", "филин", "хомяк"
+        };
+        for (String s : base) {
+            words.add(s);
+        }
+        return words;
+    }
+
     @Test
-    @Disabled("MR1: реализуй тест и удали эту строку")
     @DisplayName("Словарь содержит не меньше 50 слов")
     void dictionaryContainsAtLeastFiftyWords() {
-        fail("Тест не реализован");
+        Dictionary dictionary = new Dictionary(createValidWords());
+        assertEquals(50, dictionary.getWords().size());
+
+        List<String> tooFew = createValidWords().subList(0, 49);
+        assertThrows(IllegalArgumentException.class, () -> new Dictionary(tooFew));
     }
 
     @Test
-    @Disabled("MR1: реализуй тест и удали эту строку")
     @DisplayName("Все слова словаря состоят ровно из 5 букв")
     void allWordsAreExactlyFiveLettersLong() {
-        fail("Тест не реализован");
+        List<String> words = createValidWords();
+        words.set(0, "кот");
+        assertThrows(IllegalArgumentException.class, () -> new Dictionary(words));
     }
 
     @Test
-    @Disabled("MR1: реализуй тест и удали эту строку")
     @DisplayName("Пустой словарь приводит к ошибке, а не к запуску игры без слова")
     void emptyDictionaryIsRejected() {
-        fail("Тест не реализован");
+        List<String> empty = new ArrayList<>();
+        assertThrows(IllegalArgumentException.class, () -> new Dictionary(empty));
     }
 }

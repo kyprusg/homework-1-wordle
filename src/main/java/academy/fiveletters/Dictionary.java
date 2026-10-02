@@ -1,6 +1,7 @@
 package academy.fiveletters;
 
 import java.util.List;
+import java.util.Random;
 
 public class Dictionary {
 
@@ -11,7 +12,7 @@ public class Dictionary {
             throw new IllegalArgumentException("Словарь не может быть пустым");
         }
         if (words.size()<50){
-            throw new IllegalArgumentException("Словарь должен содержать максимум 50 слов");
+            throw new IllegalArgumentException("Словарь должен содержать минимум 50 слов");
         }
         for(String word : words){
             if (word==null || word.length()!=5){
@@ -20,5 +21,12 @@ public class Dictionary {
         }
         this.words =List.copyOf(words);
     }
-
+    public String getRandomWord(int seed){
+        Random random = new Random(seed);
+        int index = random.nextInt(words.size());
+        return words.get(index);
+    }
+    public List<String> getWords() {
+        return words;
+    }
 }
