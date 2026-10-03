@@ -10,9 +10,11 @@ public class GameSession {
     private final List<String> attemptsHistory;
     private GameStatus status;
 
+    private static final int WORD_LENGTH = 5;
+
     public GameSession(String answer, int maxAttempts) {
-        if (answer == null || answer.length() != 5) {
-            throw new IllegalArgumentException("Ответ должен состоять из 5 букв");
+        if (answer == null || answer.length() != WORD_LENGTH) {
+            throw new IllegalArgumentException("Ответ должен состоять из" + WORD_LENGTH + "букв");
         }
         if (maxAttempts <= 0) {
             throw new IllegalArgumentException("maxAttempts должен быть больше 0");
@@ -29,10 +31,23 @@ public class GameSession {
         return new GameSession(word, maxAttempts);
     }
 
-    public String getAnswer() { return answer; }
-    public int getMaxAttempts() { return maxAttempts; }
-    public int getAttemptsUsed() { return attemptsUsed; }
-    public List<String> getAttemptsHistory() { return List.copyOf(attemptsHistory); }
-    public GameStatus getStatus() { return status; }
+    public String getAnswer() {
+        return answer;
+    }
 
+    public int getMaxAttempts() {
+        return maxAttempts;
+    }
+
+    public int getAttemptsUsed() {
+        return attemptsUsed;
+    }
+
+    public List<String> getAttemptsHistory() {
+        return List.copyOf(attemptsHistory);
+    }
+
+    public GameStatus getStatus() {
+        return status;
+    }
 }

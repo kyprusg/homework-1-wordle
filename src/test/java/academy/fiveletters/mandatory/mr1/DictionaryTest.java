@@ -5,11 +5,10 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import academy.fiveletters.Dictionary;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-
 import java.util.ArrayList;
 import java.util.List;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 /** Обязательные тесты: словарь. */
 @DisplayName("MR1. Словарь")
@@ -39,9 +38,10 @@ class DictionaryTest {
     @DisplayName("Словарь содержит не меньше 50 слов")
     void dictionaryContainsAtLeastFiftyWords() {
         Dictionary realDictionary = new Dictionary();
-        assertTrue(realDictionary.getWords().size() >= 50,
-            "В реальном словаре должно быть минимум 50 слов, а найдено: "
-                + realDictionary.getWords().size());
+        assertTrue(
+                realDictionary.getWords().size() >= 50,
+                "В реальном словаре должно быть минимум 50 слов, а найдено: "
+                        + realDictionary.getWords().size());
 
         List<String> tooFew = createValidWords().subList(0, 49);
         assertThrows(IllegalArgumentException.class, () -> new Dictionary(tooFew));
@@ -53,8 +53,7 @@ class DictionaryTest {
         // 1. Проверяем реальный словарь
         Dictionary realDictionary = new Dictionary();
         for (String word : realDictionary.getWords()) {
-            assertEquals(5, word.length(),
-                "Слово '" + word + "' должно состоять из 5 букв");
+            assertEquals(5, word.length(), "Слово '" + word + "' должно состоять из 5 букв");
         }
 
         List<String> words = createValidWords();

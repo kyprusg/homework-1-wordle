@@ -2,10 +2,8 @@ package academy.fiveletters.mandatory.mr1;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
 
 import academy.fiveletters.Dictionary;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -23,10 +21,8 @@ class SeedTest {
         String word2 = dictionary.getRandomWord(seed);
         String word3 = dictionary.getRandomWord(seed);
 
-        assertEquals(word1, word2,
-            "Два вызова с одним seed должны вернуть одно слово");
-        assertEquals(word2, word3,
-            "Три вызова с одним seed должны вернуть одно слово");
+        assertEquals(word1, word2, "Два вызова с одним seed должны вернуть одно слово");
+        assertEquals(word2, word3, "Три вызова с одним seed должны вернуть одно слово");
     }
 
     @Test
@@ -36,13 +32,12 @@ class SeedTest {
         String first = dictionary.getRandomWord(1L);
 
         boolean foundDifferent = false;
-        for (long seed = 2; seed <50; seed++){
-            if (!dictionary.getRandomWord(seed).equals(first)){
+        for (long seed = 2; seed < 50; seed++) {
+            if (!dictionary.getRandomWord(seed).equals(first)) {
                 foundDifferent = true;
                 break;
             }
         }
-        assertTrue(foundDifferent,
-            "Разные seed'ы должны давать хотя бы иногда разные слова");
+        assertTrue(foundDifferent, "Разные seed'ы должны давать хотя бы иногда разные слова");
     }
 }
