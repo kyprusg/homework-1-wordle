@@ -2,18 +2,15 @@ package academy.fiveletters.mandatory.mr2;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.fail;
 
 import academy.fiveletters.Dictionary;
 import academy.fiveletters.GameSession;
 import academy.fiveletters.GuessResult;
-import org.junit.jupiter.api.Disabled;
+import java.util.Set;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
-
-import java.util.Set;
 
 /** Обязательные тесты: валидация ввода. */
 @DisplayName("MR2. Валидация ввода")

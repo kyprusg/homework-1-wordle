@@ -3,6 +3,7 @@ package academy.fiveletters;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import org.jspecify.annotations.Nullable;
 
 public class GameSession {
     private final String answer;
@@ -11,6 +12,8 @@ public class GameSession {
     private final List<String> attemptsHistory;
     private GameStatus status;
     private final Set<String> dictionaryWords;
+
+    @Nullable
     private GuessResult lastResult;
 
     private static final int WORD_LENGTH = 5;
@@ -38,6 +41,7 @@ public class GameSession {
         String word = dictionary.getRandomWord(seed);
         return new GameSession(word, maxAttempts, Set.copyOf(dictionary.getWords()));
     }
+
     public GuessResult makeGuess(String guess) {
         if (status != GameStatus.IN_PROGRESS) {
             throw new IllegalStateException("Игра уже завершена");
@@ -56,17 +60,17 @@ public class GameSession {
         }
         return result;
     }
+
     private String validateGuess(String guess) {
         if (guess == null) {
             throw new IllegalArgumentException("Попытка не может быть null");
         }
         String normalized = guess.toLowerCase();
         if (normalized.length() != WORD_LENGTH) {
-            throw new IllegalArgumentException(
-                "Ввод должен состоять из " + WORD_LENGTH + " букв");
+            throw new IllegalArgumentException("Ввод должен состоять из " + WORD_LENGTH + " букв");
         }
-        for (char c : normalized.toCharArray()) {
-            if (!Character.isLetter(c)) {
+        for (int i = 0; i < normalized.length(); i++) {
+            if (!Character.isLetter(normalized.charAt(i))) {
                 throw new IllegalArgumentException("Ввод должен содержать только буквы");
             }
         }
@@ -75,6 +79,7 @@ public class GameSession {
         }
         return normalized;
     }
+
     private GuessResult calculateResult(String guess) {
         LetterStatus[] statuses = new LetterStatus[WORD_LENGTH];
         boolean[] used = new boolean[WORD_LENGTH];
@@ -107,6 +112,7 @@ public class GameSession {
 
         return new GuessResult(List.of(statuses));
     }
+
     public String getAnswer() {
         return answer;
     }
@@ -126,7 +132,9 @@ public class GameSession {
     public GameStatus getStatus() {
         return status;
     }
-    public GuessResult getLastResult(){
+
+    @Nullable
+    public GuessResult getLastResult() {
         return lastResult;
     }
 }

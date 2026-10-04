@@ -2,26 +2,25 @@ package academy.fiveletters.mandatory.mr2;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.fail;
 
 import academy.fiveletters.Dictionary;
 import academy.fiveletters.GameSession;
 import academy.fiveletters.GameStatus;
-import org.junit.jupiter.api.Disabled;
+import java.util.Set;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
-import java.util.Set;
 
 /** Обязательные тесты: завершение партии. */
 @DisplayName("MR2. Победа и поражение")
 class GameOutcomeTest {
 
     private static final int MAX_ATTEMPTS = 6;
+
     private GameSession newSession() {
         Dictionary dict = new Dictionary();
         return new GameSession("озеро", MAX_ATTEMPTS, Set.copyOf(dict.getWords()));
     }
+
     @Test
     @DisplayName("Угаданное слово переводит сессию в статус WIN")
     void correctGuessWinsTheGame() {
