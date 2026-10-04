@@ -14,12 +14,10 @@ public class GuessResult {
         return statuses;
     }
 
-    /** Вернуть статус буквы на конкретной позиции (0..4). */
     public LetterStatus getStatus(int position) {
         return statuses.get(position);
     }
 
-    /** Победа: все пять букв угаданы на своих местах. */
     public boolean isWin() {
         for (LetterStatus status : statuses) {
             if (status != LetterStatus.CORRECT) {
