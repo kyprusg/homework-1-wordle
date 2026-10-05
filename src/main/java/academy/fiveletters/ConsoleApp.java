@@ -1,20 +1,16 @@
 package academy.fiveletters;
 
-import org.jspecify.annotations.Nullable;
-
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.PrintStream;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Интерактивное консольное приложение: меню и запуск партий.
  *
- * Меню:
- * 1 — новая игра
- * 2 — выход
+ * <p>Меню: 1 — новая игра 2 — выход
  *
- * После окончания партии управление возвращается в меню — можно играть
- * сколько угодно раз без перезапуска программы.
+ * <p>После окончания партии управление возвращается в меню — можно играть сколько угодно раз без перезапуска программы.
  */
 public final class ConsoleApp {
 
@@ -30,17 +26,13 @@ public final class ConsoleApp {
     private final BufferedReader in;
     private final PrintStream out;
 
-    public ConsoleApp(
-        AppConfig config,
-        Dictionary dictionary,
-        BufferedReader in,
-        PrintStream out) {
+    public ConsoleApp(AppConfig config, Dictionary dictionary, BufferedReader in, PrintStream out) {
         this.dictionary = dictionary;
         this.in = in;
         this.out = out;
     }
 
-    //запускаем главный цикл меню
+    // запускаем главный цикл меню
     public void run() {
         while (true) {
             out.println(MENU_PROMPT);
@@ -67,9 +59,9 @@ public final class ConsoleApp {
 
     private void startNewGame() {
         GameSession session = new GameSession(
-            dictionary.getRandomWord(System.nanoTime()),
-            AppConfig.DEFAULT_MAX_ATTEMPTS,
-            java.util.Set.copyOf(dictionary.getWords()));
+                dictionary.getRandomWord(System.nanoTime()),
+                AppConfig.DEFAULT_MAX_ATTEMPTS,
+                java.util.Set.copyOf(dictionary.getWords()));
         GameRunner runner = new GameRunner(session, in, out);
         runner.run();
     }

@@ -4,7 +4,6 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.util.Objects;
-
 import org.jspecify.annotations.Nullable;
 
 public final class GameRunner {
@@ -19,7 +18,7 @@ public final class GameRunner {
         this.out = out;
     }
 
-    //Запуск партии и return: lose or win or in progress
+    // Запуск партии и return: lose or win or in progress
     public GameStatus run() {
         while (session.getStatus() == GameStatus.IN_PROGRESS) {
             String line = readLine();
@@ -43,12 +42,11 @@ public final class GameRunner {
                 out.println(GameRenderer.renderAttemptsLeft(left));
             }
         } catch (IllegalArgumentException | IllegalStateException e) {
-            out.println(GameRenderer.renderError(
-                Objects.requireNonNullElse(e.getMessage(), "неизвестная ошибка")));
+            out.println(GameRenderer.renderError(Objects.requireNonNullElse(e.getMessage(), "неизвестная ошибка")));
         }
     }
 
-    //финальное сообщение
+    // финальное сообщение
     private void printOutcome() {
         GameStatus status = session.getStatus();
         if (status == GameStatus.WIN) {
@@ -58,7 +56,7 @@ public final class GameRunner {
         }
     }
 
-    //безопасно читаем
+    // безопасно читаем
     @Nullable
     private String readLine() {
         try {

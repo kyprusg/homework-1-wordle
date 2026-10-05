@@ -3,9 +3,8 @@ package academy.fiveletters;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Поддерживается единственный детерминированный режим для автопроверки:
- *{@code check --answer <word> --guess <word>}
-**/
+ * Поддерживается единственный детерминированный режим для автопроверки: {@code check --answer <word> --guess <word>}
+ */
 public final class AppConfig {
 
     public static final int DEFAULT_MAX_ATTEMPTS = 6;
@@ -22,29 +21,25 @@ public final class AppConfig {
 
     private final boolean checkMode;
 
-    private AppConfig(
-        @Nullable String answer,
-        @Nullable String guess,
-        boolean checkMode) {
+    private AppConfig(@Nullable String answer, @Nullable String guess, boolean checkMode) {
         this.answer = answer;
         this.guess = guess;
         this.checkMode = checkMode;
     }
 
-    //Настройки для интерактивного режима
+    // Настройки для интерактивного режима
     public static AppConfig interactive() {
         return new AppConfig(null, null, false);
     }
 
-    //Разбираем аргументы командной строки
+    // Разбираем аргументы командной строки
     public static AppConfig parse(String[] args) {
         if (args.length == 0) {
             return interactive();
         }
 
         if (!CHECK_COMMAND.equals(args[0])) {
-            throw new IllegalArgumentException(
-                "Неизвестная команда: " + args[0] + ". Ожидается 'check' или ничего.");
+            throw new IllegalArgumentException("Неизвестная команда: " + args[0] + ". Ожидается 'check' или ничего.");
         }
 
         String answer = null;
@@ -68,12 +63,10 @@ public final class AppConfig {
         }
 
         if (answer == null) {
-            throw new IllegalArgumentException(
-                "В режиме check обязателен флаг " + FLAG_ANSWER);
+            throw new IllegalArgumentException("В режиме check обязателен флаг " + FLAG_ANSWER);
         }
         if (guess == null) {
-            throw new IllegalArgumentException(
-                "В режиме check обязателен флаг " + FLAG_GUESS);
+            throw new IllegalArgumentException("В режиме check обязателен флаг " + FLAG_GUESS);
         }
 
         return new AppConfig(answer, guess, true);
