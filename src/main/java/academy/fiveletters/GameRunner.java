@@ -3,6 +3,8 @@ package academy.fiveletters;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.PrintStream;
+import java.util.Objects;
+
 import org.jspecify.annotations.Nullable;
 
 public final class GameRunner {
@@ -41,7 +43,8 @@ public final class GameRunner {
                 out.println(GameRenderer.renderAttemptsLeft(left));
             }
         } catch (IllegalArgumentException | IllegalStateException e) {
-            out.println(GameRenderer.renderError(e.getMessage()));
+            out.println(GameRenderer.renderError(
+                Objects.requireNonNullElse(e.getMessage(), "неизвестная ошибка")));
         }
     }
 
