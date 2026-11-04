@@ -151,3 +151,5 @@ src/test/java/academy/fiveletters/mandatory/  — обязательные те�
 ```bash
 ./gradlew check
 ```
+```$env:JAVA_HOME = "C:\Users\danil\.jdks\openjdk-26"```
+```$env:Path = "$env:JAVA_HOME\bin;$env:Path"```

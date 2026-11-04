@@ -4,13 +4,12 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.PrintStream;
 import org.jspecify.annotations.Nullable;
+import java.util.Set;
 
 /**
  * Интерактивное консольное приложение: меню и запуск партий.
- *
- * <p>Меню: 1 — новая игра 2 — выход
- *
- * <p>После окончания партии управление возвращается в меню — можно играть сколько угодно раз без перезапуска программы.
+ * Меню: 1 — новая игра 2 — выход
+ * После окончания партии управление возвращается в меню — можно играть сколько угодно раз без перезапуска программы.
  */
 public final class ConsoleApp {
 
@@ -61,7 +60,7 @@ public final class ConsoleApp {
         GameSession session = new GameSession(
                 dictionary.getRandomWord(System.nanoTime()),
                 AppConfig.DEFAULT_MAX_ATTEMPTS,
-                java.util.Set.copyOf(dictionary.getWords()));
+                Set.copyOf(dictionary.getWords()));
         GameRunner runner = new GameRunner(session, in, out);
         runner.run();
     }
