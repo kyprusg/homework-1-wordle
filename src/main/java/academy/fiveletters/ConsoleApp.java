@@ -3,13 +3,12 @@ package academy.fiveletters;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.PrintStream;
-import org.jspecify.annotations.Nullable;
 import java.util.Set;
+import org.jspecify.annotations.Nullable;
 
 /**
- * Интерактивное консольное приложение: меню и запуск партий.
- * Меню: 1 — новая игра 2 — выход
- * После окончания партии управление возвращается в меню — можно играть сколько угодно раз без перезапуска программы.
+ * Интерактивное консольное приложение: меню и запуск партий. Меню: 1 — новая игра 2 — выход После окончания партии
+ * управление возвращается в меню — можно играть сколько угодно раз без перезапуска программы.
  */
 public final class ConsoleApp {
 

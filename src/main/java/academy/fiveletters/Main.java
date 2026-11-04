@@ -50,5 +50,4 @@ public final class Main {
         ConsoleApp app = new ConsoleApp(config, dictionary, in, System.out);
         app.run();
     }
-
 }
