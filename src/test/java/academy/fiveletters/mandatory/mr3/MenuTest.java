@@ -3,6 +3,7 @@ package academy.fiveletters.mandatory.mr3;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import academy.fiveletters.LetterStatus;
 import academy.fiveletters.support.CliRunner;
 import academy.fiveletters.support.CliRunner.Result;
 import org.junit.jupiter.api.DisplayName;
@@ -47,9 +48,9 @@ class MenuTest {
         assertTrue(
                 result.stdout().contains("арбуз"), "В выводе должно быть введённое слово. stdout: " + result.stdout());
         assertTrue(
-                result.stdout().contains("\u274C")
-                        || result.stdout().contains("\u2705")
-                        || result.stdout().contains("\uD83D\uDFE1"),
+                result.stdout().contains(LetterStatus.ABSENT.getSymbol())
+                        || result.stdout().contains(LetterStatus.CORRECT.getSymbol())
+                        || result.stdout().contains(LetterStatus.PRESENT.getSymbol()),
                 "В выводе должны быть символы раскраски. stdout: " + result.stdout());
     }
 }

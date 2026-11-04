@@ -42,7 +42,11 @@ class DictionaryTest {
                 realDictionary.getWords().size() >= 50,
                 "В реальном словаре должно быть минимум 50 слов, а найдено: "
                         + realDictionary.getWords().size());
+    }
 
+    @Test
+    @DisplayName("Невозможно создать словарь с менее чем 50 словами")
+    void dictionaryWithLessThanFiftyWordsIsRejected() {
         List<String> tooFew = createValidWords().subList(0, 49);
         assertThrows(IllegalArgumentException.class, () -> new Dictionary(tooFew));
     }
