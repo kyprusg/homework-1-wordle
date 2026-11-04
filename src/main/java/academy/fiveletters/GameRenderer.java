@@ -18,6 +18,7 @@ public final class GameRenderer {
     private static final String PREFIX_WIN = "Победа! Слово угадано за ";
     private static final String PREFIX_LOSS = "Неудача. Загаданное слово: ";
     private static final String PREFIX_ERROR = "Ошибка: ";
+    private static final String SPACE = " ";
 
     private GameRenderer() {}
 
@@ -38,7 +39,7 @@ public final class GameRenderer {
 
     // Финальное сообщение при победе.
     public static String renderWin(int attemptsUsed) {
-        return PREFIX_WIN + attemptsUsed + " " + attemptsWord(attemptsUsed);
+        return PREFIX_WIN + attemptsUsed + SPACE + attemptsWord(attemptsUsed);
     }
 
     // Финальное сообщение при поражении.
