@@ -3,10 +3,6 @@ package academy.fiveletters;
 // Форматирование вывода игры
 public final class GameRenderer {
 
-    private static final String CORRECT_SYMBOL = "\u2705";
-    private static final String PRESENT_SYMBOL = "\uD83D\uDFE1";
-    private static final String ABSENT_SYMBOL = "\u274C";
-
     private static final int MOD_10 = 10;
     private static final int MOD_100 = 100;
     private static final int TEENS_FROM = 11;
@@ -26,7 +22,7 @@ public final class GameRenderer {
     public static String renderGuess(String guess, GuessResult result) {
         StringBuilder sb = new StringBuilder();
         for (LetterStatus status : result.getStatuses()) {
-            sb.append(symbolFor(status));
+            sb.append(status.getSymbol());
         }
         sb.append(' ').append(guess);
         return sb.toString();
@@ -50,14 +46,6 @@ public final class GameRenderer {
     // Сообщение об ошибке ввода.
     public static String renderError(String message) {
         return PREFIX_ERROR + message;
-    }
-
-    private static String symbolFor(LetterStatus status) {
-        return switch (status) {
-            case CORRECT -> CORRECT_SYMBOL;
-            case PRESENT -> PRESENT_SYMBOL;
-            case ABSENT -> ABSENT_SYMBOL;
-        };
     }
 
     private static String attemptsWord(int count) {
